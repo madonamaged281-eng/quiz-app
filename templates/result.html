@@ -1,1 +1,13 @@
-
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>النتيجة</title>
+<style>body{font-family:Arial;background:#ffeef5;text-align:center;padding:20px} .box{background:white;max-width:600px;margin:auto;padding:20px;border-radius:20px} .r{text-align:right;background:#fff0f5;padding:10px;margin:10px 0;border-radius:10px} a{display:inline-block;margin-top:15px;background:#ff4d8d;color:white;padding:12px 25px;border-radius:10px;text-decoration:none}</style>
+</head>
+<body><div class="box">
+<h1>نتيجتك: {{ score }} / {{ total }} 🎉</h1>
+<h2>{{ msg }}</h2>
+<h3>الإجابات الصح 👇</h3>
+{% for r in results %}
+<div class="r"><b>{{ loop.index }}. {{ r.q }}</b><br>الإجابة الصح: <b>{{ r.correct }}</b> {% if r.ok %}✅{% else %}❌{% endif %}</div>
+{% endfor %}
+<a href="/">العب تاني 😂</a>
+</div></body></html>
